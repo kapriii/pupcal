@@ -54,15 +54,26 @@ function addRow(after) {
       stale();
     },
   });
+  // Trash can icon: handle, lid, tapered body and three lines.
   del.innerHTML =
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M10 11v6M14 11v6M5 7l1 13h12l1-13M9 7V4h6v3"/></svg>';
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.8 6 10.2 3.5h3.6L15.2 6"/><rect x="4.5" y="6" width="15" height="2.6" rx="1.1"/><path d="M6.2 8.6 7 20.5h10l.8-11.9"/><path d="M9.6 11.5v6M12 11.5v6M14.4 11.5v6"/></svg>';
   pick.onchange = stale;
   units.oninput = () => {
     units.classList.toggle('bad', !(Number(units.value) > 0));
     stale();
   };
   subj.oninput = stale;
-  row.append(el('span', { className: 'num' }), subj, pick, units, del);
+  // Each input sits in a "field" with a small label. The labels are only visible on
+  // phones (see style.css), where the table header is hidden.
+  const field = (name, control) =>
+    el('div', { className: 'field field-' + name }, el('span', { className: 'lab', textContent: name }), control);
+  row.append(
+    el('span', { className: 'num' }),
+    field('Subject', subj),
+    field('Grade', pick),
+    field('Units', units),
+    del,
+  );
   after ? after.after(row) : $('rows').append(row);
   renumber();
 }
