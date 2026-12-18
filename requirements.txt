@@ -1,0 +1,2 @@
+# PUPCAL uses only the Python standard library.
+# No external packages are required, so nothing is listed here.

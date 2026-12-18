@@ -1,0 +1,8 @@
+# Render Blueprint for PUPCAL (free web service).
+services:
+  - type: web
+    name: pupcal
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python app.py
