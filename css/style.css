@@ -157,7 +157,7 @@ nav button[aria-current='page'] {
   border-color: #e6c3c3;
 }
 .del svg {
-  width: 19px;
+  width: 24px;
   vertical-align: middle;
 }
 #go {
@@ -259,6 +259,17 @@ summary {
 .save input {
   max-width: 300px;
 }
+/* Field labels (Subject / Grade / Units) are hidden on desktop and shown on phones. */
+.field {
+  min-width: 0;
+}
+.lab {
+  display: none;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--mut);
+  margin-bottom: 2px;
+}
 @media (max-width: 560px) {
   section {
     padding: 14px;
@@ -274,17 +285,20 @@ summary {
     grid-column: 1;
     grid-row: 1;
   }
-  .row .subj {
+  .row .field-Subject {
     grid-column: 2/4;
     grid-row: 1;
   }
-  .row select {
+  .row .field-Grade {
     grid-column: 2;
     grid-row: 2;
   }
-  .row .units {
+  .row .field-Units {
     grid-column: 3;
     grid-row: 2;
+  }
+  .lab {
+    display: block;
   }
   .row .del {
     grid-column: 4;
@@ -332,4 +346,15 @@ summary {
 }
 [hidden] {
   display: none !important;
+}
+
+/* Top bar: thinner, and PUPCAL sits a little to the left of the page content. */
+.bar .wrap {
+  max-width: 1100px;
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+.bar b {
+  font-size: 1.8rem;
+  line-height: 1.3;
 }
